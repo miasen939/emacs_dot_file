@@ -404,7 +404,7 @@
                     ((org-agenda-span 'week)
                      (org-agenda-skip-function
                       '(or (my/org-skip-habit)
-                           (org-agenda-skip-entry-if 'todo '("IN-PROGRESS" "WAITING"))))))
+                           (org-agenda-skip-entry-if 'todo '("SOMEDAY" "IN-PROGRESS" "WAITING"))))))
             (agenda ""
                     ((org-agenda-span 'day)
                      (org-agenda-overriding-header "🔁 习惯")

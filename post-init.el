@@ -36,32 +36,38 @@
 
 ;; 默认字体：10pt
 
-(set-face-attribute 'default nil
-                     :height 100      ; 改成你想要的大小,140=14pt
-                     :weight 'normal
-                     :family "DejaVu Sans mono")
-(add-to-list 'default-frame-alist
-             '(font . "DejaVu Sans Mono"))
-;; 中日韩字体
-(dolist (script '(han kana cjk-misc bopomofo))
-  (set-fontset-font t script
-                    (font-spec :family "Sarasa Fixed SC")))
+;; (set-face-attribute 'default nil
+;;                      :height 150      ; 改成你想要的大小,140=14pt
+;;                      :weight 'normal
+;;                      :family "DejaVu Sans mono")
+;; (add-to-list 'default-frame-alist
+;;              '(font . "DejaVu Sans Mono"))
+;; ;; 中日韩字体
+;; (dolist (script '(han kana cjk-misc bopomofo))
+;;   (set-fontset-font t script
+;;                     (font-spec :family "Sarasa Fixed SC")))
+;; 
+;; (defun my/setup-cjk-fonts (&optional frame)
+;;   (with-selected-frame (or frame (selected-frame))
+;;     (when (display-graphic-p)
+;;       (dolist (charset '(han kana cjk-misc bopomofo))
+;;         (set-fontset-font
+;;          t charset
+;;          (font-spec :family "Sarasa Fixed SC"))))))
+;; 
+;; (add-hook 'after-make-frame-functions #'my/setup-cjk-fonts)
+;; (my/setup-cjk-fonts)
+;; ;; 文件编码
+;; (prefer-coding-system 'utf-8)
+;; (set-default-coding-systems 'utf-8)
+;; (set-terminal-coding-system 'utf-8)
+;; (set-keyboard-coding-system 'utf-8)
 
-(defun my/setup-cjk-fonts (&optional frame)
-  (with-selected-frame (or frame (selected-frame))
-    (when (display-graphic-p)
-      (dolist (charset '(han kana cjk-misc bopomofo))
-        (set-fontset-font
-         t charset
-         (font-spec :family "Sarasa Fixed SC"))))))
-
-(add-hook 'after-make-frame-functions #'my/setup-cjk-fonts)
-(my/setup-cjk-fonts)
-;; 文件编码
-(prefer-coding-system 'utf-8)
-(set-default-coding-systems 'utf-8)
-(set-terminal-coding-system 'utf-8)
-(set-keyboard-coding-system 'utf-8)
+(add-to-list 'default-frame-alist '(font . "DejaVu Sans Mono-11"))
+;; (dolist (charset '(han kana cjk-misc))
+;;   (set-fontset-font t charset (font-spec :family "Noto Sans CJK")))
+(dolist (charset '(han kana cjk-misc))
+  (set-fontset-font t charset (font-spec :family "Sarasa Fixed SC")))
 
 ;; 编辑体验
 (setq-default tab-width 4)
@@ -395,6 +401,13 @@
 
 ;; (require ' sedentary-reminder) 
 ;; (sedentary-reminder-mode 1)
+(defun my/org-agenda-postpone-2w ()
+  "将 agenda 中当前条目的时间戳推后两周。"
+  (interactive)
+  (org-agenda-date-later 14))
+
+;; (with-eval-after-load 'org-agenda
+;;   (define-key org-agenda-mode-map (kbd "W") #'my/org-agenda-postpone-2w))
 
 (provide ' post-init)
 ;;; post-init.el ends here

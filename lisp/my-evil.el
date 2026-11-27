@@ -306,10 +306,10 @@
   "rl" '(bookmark-bmenu-list  :wk "list")
 
 
-  ;; ---- i: insert
-  "i"   '(:ignore t :which-key "insert")
-  "is"  '(consult-yasnippet          :which-key "yasnippet")
-  "iy"  '(consult-yank-replace          :which-key "yank-replace")
+  ;; ;; ---- i: insert
+  ;; "i"   '(:ignore t :which-key "insert")
+  ;; "is"  '(consult-yasnippet          :which-key "yasnippet")
+  ;; "iy"  '(consult-yank-replace          :which-key "yank-replace")
 
   ;; #TODO org mode text object
   ;; #TODO 把org emphasis 改造成类似 word 的感觉

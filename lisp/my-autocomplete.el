@@ -48,7 +48,6 @@
   )
 
 (use-package consult-yasnippet
-  :after (consult yasnippet)
   :bind (("C-c y" . consult-yasnippet)
          ))
 
