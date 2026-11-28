@@ -97,7 +97,8 @@
 
 
 ;; todo: c-h/hydra/transient/embark
-(use-package hydra)
+(use-package hydra
+  :ensure t)
 (use-package default-text-scale)
 
 ;; (defhydra hydra-text-scale (:timeout 4)
@@ -106,12 +107,13 @@
 ;;   ("k" text-scale-decrease "out")
 ;;   ("0" (text-scale-set 0) "reset")
 ;;   ("f" nil "finished" :exit t))
-(defhydra hydra-text-scale (:timeout 4)
-  "scale text"
-  ("j" default-text-scale-increase "in")
-  ("k" default-text-scale-decrease "out")
-  ("0" default-text-scale-reset "reset")
-  ("f" nil "finished" :exit t))
+
+;; (defhydra hydra-text-scale (:timeout 4)
+;;   "scale text"
+;;   ("j" default-text-scale-increase "in")
+;;   ("k" default-text-scale-decrease "out")
+;;   ("0" default-text-scale-reset "reset")
+;;   ("f" nil "finished" :exit t))
 
 (provide 'my-helper)
 

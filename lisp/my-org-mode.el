@@ -116,8 +116,8 @@
           ))
   ;;org-agenda
   (setq org-agenda-files 
-        '("~/Documents/roam-note/daily/org-agenda/TODOs.org"
-          "~/Documents/roam-note/daily/org-agenda/habits.org")
+        '("~/org-mode/daily/org-agenda/TODOs.org"
+          "~/org-mode/daily/org-agenda/habits.org")
         ) ;;一定要注意，改这个路径的同时要改org capture的路径
 
 
@@ -195,7 +195,7 @@
         ;;  (file+headline "~/Documents/roam-note/daily/org-agenda/TODOs.org" "IDEA")
         ;;  "* SOMEDAY %?\nSCHEDULED: %(format-time-string \"<%Y-%m-%d %a>\" (time-add (current-time) (days-to-time 30)))  %U\n") ;三十天后再审视之前的想法
         ("t" "Todo" entry
-         (file+headline "~/Documents/roam-note/daily/org-agenda/TODOs.org" "inbox:inbox:")
+         (file+headline "~/org-mode/daily/org-agenda/TODOs.org" "inbox:inbox:")
          "* TODO %?\nSCHEDULED: %T\n")
 
         ("e" "new heading end of file" entry
@@ -503,7 +503,7 @@
 
 (use-package org-roam
   :custom
-  (org-roam-directory (file-truename "~/Documents/roam-note/"))
+  (org-roam-directory (file-truename "~/org-mode/"))
   (org-roam-capture-templates
    '(    ("d" "default" plain "%?"
           :if-new (file+head "%<%Y%m%d%H%M%S>-${slug}.org" "#+title: ${title}\n#+date: %U\n")
@@ -1080,7 +1080,7 @@
 (use-package org-journal
   :ensure t
   :custom
-  (org-journal-dir "~/Documents/roam-note/org-journal/")
+  (org-journal-dir "~/org-mode/org-journal/")
 
   (org-journal-file-format "%Y.org")
   (org-journal-file-type 'yearly)
@@ -1207,7 +1207,7 @@
 ;; org bookmarks
 
 ;; (defvar my/bookmarks-file (expand-file-name "~/org/bookmarks.org"))
-(defvar my/bookmarks-file (expand-file-name "~/Documents/roam-note/org-bookmarks.org"))
+(defvar my/bookmarks-file (expand-file-name "~/org-mode/org-bookmarks.org"))
 
 (use-package org-cliplink
   :ensure t
