@@ -109,7 +109,7 @@
 
 (add-to-list 'load-path "~/.emacs.d/lisp/")
 
-(require ' my-evil)
+(require ' my-meow)
 (require ' my-emacs-ricing)
 (require ' my-prog-mode)
 (require ' my-org-mode)
